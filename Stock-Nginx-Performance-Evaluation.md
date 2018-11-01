@@ -54,9 +54,9 @@ systemctl stop ***, after doing this step, we can check system remaining service
   dbus.socket                               loaded    active   running   D-Bus System Message Bus Socket
 Enable Client irqbalance service:
 [root@dr1 www]# systemctl start irqbalance
+
 **5.	Compile Nginx**
 [root@st50 nginx-1.15.5]# ./configure  --prefix=/home/www/nginx0 --with-pcre=/home/www/pcre-8.42 --with-zlib=/home/www/zlib-1.2.11 --with-debug
-
 
 **6.	Tuning system**
 check irq #
@@ -168,6 +168,7 @@ http {
             root   html;
         }
     }
+
 **7.	Run test**
 start nginx on the core #2:
 numactl -C 2 --localalloc nginx/sbin/nginx
@@ -228,6 +229,7 @@ Percentage of the requests served within a certain time (ms)
   98%      5
   99%      5
  100%     25 (longest request)
+
 **8.	Monitor**
 Network:   sar -n DEV 2 4
 CPU:       mpstat -P ALL 2 4
@@ -298,6 +300,7 @@ Restart Nginx:
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 numactl -C 2 --localalloc nginx/sbin/nginx
 #keep all other settings same
+
 **11.	Redo ab test**
 [root@dr1 www]# ab -n 800000 -c 300 http://www.example.com/logo.svg
 This is ApacheBench, Version 2.3 <$Revision: 1430300 $>
