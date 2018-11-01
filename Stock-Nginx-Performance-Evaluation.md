@@ -74,7 +74,9 @@ echo madvise > /sys/kernel/mm/transparent_hugepage/defrag
 add following 2 lines into /etc/security/limits.conf
 * hard nofile 655350
 * soft nofile 655350
+
 Change kernel parameters listed below:
+
 fs.file-max=500000                                                      #open files
 kernel.sysrq = 0                                                           #sysrq keys disabled
 kernel.core_uses_pid = 1                                          #coredump
@@ -102,16 +104,17 @@ net.ipv4.tcp_mem = 94500000 915000000 927000000    #sys tcp mem
 net.ipv4.tcp_max_orphans = 3276800                    #sockets
 net.ipv4.tcp_max_syn_backlog = 40960                 #syn queue
 net.ipv4.tcp_timestamps = 0                                    #better than resend
-net.ipv4.tcp_synack_retries = 1                               #hand shake#
-net.ipv4.tcp_syn_retries = 1                                     #
-net.ipv4.tcp_tw_recycle = 1                                    # 
-net.ipv4.tcp_tw_reuse = 1                                       # TIME-WAIT sockets reuse
-net.ipv4.tcp_fin_timeout = 1                                   #close timeout
-net.ipv4.tcp_keepalive_time = 30                          #default 2h 
-net.ipv4.tcp_slow_start_after_idle=0                   # 
+net.ipv4.tcp_synack_retries = 1                              #hand shake#
+net.ipv4.tcp_syn_retries = 1                                 #
+net.ipv4.tcp_tw_recycle = 1                                  # 
+net.ipv4.tcp_tw_reuse = 1                                    # TIME-WAIT sockets reuse
+net.ipv4.tcp_fin_timeout = 1                                 #close timeout
+net.ipv4.tcp_keepalive_time = 30                             #default 2h 
+net.ipv4.tcp_slow_start_after_idle=0                         # 
 net.ipv4.ip_local_port_range = 1024    65000
 vm.zone_reclaim_mode=0                                       #alloc remote page when used up local
-kernel.kptr_restrict=0                                               #perf
+kernel.kptr_restrict=0                                       #perf
+
 Change nginx.conf:
 user  www;
 worker_processes  10;
@@ -225,9 +228,9 @@ Percentage of the requests served within a certain time (ms)
   99%      5
  100%     25 (longest request)
 8.	Monitor
-Network:     sar -n DEV 2 4
-CPU:             mpstat -P ALL 2 4
-Memory:     numactl -H
+Network:   sar -n DEV 2 4
+CPU:       mpstat -P ALL 2 4
+Memory:    numactl -H
 Cache/TLB: perf stat --cpu=2 -dd 
 Syscall utility: 
 perf probe 'tcp_recvmsg'
@@ -269,6 +272,7 @@ perf record -a -g --all-user (yeah)
 And I got malloc usage data for this scenario:
 st250:/home/www # perf record -e probe_libc:malloc -e probe:tcp_recvmsg -aR -g --output=/tmp/perf-probes.data -- sleep 8
 st250:/home/www # perf script -i /tmp/perf-probes.data 2>/dev/null | grep malloc | awk '{a[$1]++;}END{for (i in a)print i, a[i];}' | sort -rnk2 > libc.malloc.sys
+
 st250:/home/www # cat libc.malloc.sys
 nginx 998487
 sleep 832
@@ -281,6 +285,7 @@ sshd 171
 mpstat 62
 sar 50
 perf 2
+
 10.	Introduce jemalloc
 Compile jemalloc:
 [root@www jemalloc-5.1.0]# ./autogen.sh
@@ -347,7 +352,6 @@ Percentage of the requests served within a certain time (ms)
   98%     11
   99%     12
  100%   1015 (longest request)
-
 
 12.	Analyze for jemalloc
 CPU usage: (from mpstat)
