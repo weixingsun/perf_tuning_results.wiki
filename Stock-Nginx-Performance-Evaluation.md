@@ -19,9 +19,8 @@ This is a performance test on latest version of plain nginx, find bottleneck, an
 A simple approach is to saturate a single core in my SUT workstation, because my 1Gb NIC can only generate very limited workload
 But it will show you how to easily scale-up if you have 10Gb NIC + 10-core CPU, or more easily scale-out if you have 10x servers with single 10Gb NIC + 10-core CPU.
 And the CPU saturation will help you to see the bottleneck directly, not just guessing, or trying randomly.
-**2.	Environment**
- 
 
+**2.	Environment**
 SUT Hardware:
 NIC: Intel Corporation Ethernet Connection (7) I219-LM (No RSS)
 CPU: Intel(R) Xeon(R) E-2186G CPU @ 3.80GHz (HT=off)
