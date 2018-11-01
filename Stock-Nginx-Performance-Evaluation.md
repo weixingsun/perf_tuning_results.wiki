@@ -116,6 +116,7 @@ vm.zone_reclaim_mode=0                                       #alloc remote page 
 kernel.kptr_restrict=0                                       #perf
 
 Change nginx.conf:
+
 user  www;
 worker_processes  10;
 #worker_cpu_affinity 000000000100 000000000100;
@@ -139,7 +140,7 @@ http {
     large_client_header_buffers 4 4k;
     client_max_body_size 8m;
 
-    sendfile       on;                                       #skip user space
+    sendfile       on;                                  #skip user space
     tcp_nopush     on;                                  #merge bundle
     tcp_nodelay    on;                                  #disable nagle
     keepalive_timeout  60;
