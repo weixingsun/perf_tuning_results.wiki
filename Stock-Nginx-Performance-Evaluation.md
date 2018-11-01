@@ -14,12 +14,12 @@
 14.	Future works
 
 Detailed information in every step:
-1.	Purpose
+**1.	Purpose**
 This is a performance test on latest version of plain nginx, find bottleneck, and solve it.
 A simple approach is to saturate a single core in my SUT workstation, because my 1Gb NIC can only generate very limited workload
 But it will show you how to easily scale-up if you have 10Gb NIC + 10-core CPU, or more easily scale-out if you have 10x servers with single 10Gb NIC + 10-core CPU.
 And the CPU saturation will help you to see the bottleneck directly, not just guessing, or trying randomly.
-2.	Environment
+**2.	Environment**
  
 
 SUT Hardware:
@@ -31,11 +31,11 @@ OS: Red Hat Enterprise Linux Server release 7.5 (Maipo)
 Kernel：3.10.0-862.11.6.el7.x86_64 (with Meldown & Spectre patches)
 nginx-1.15.5 + zlib-1.2.11 + pcre-8.42 + jemalloc-5.1.0
 
-3.	Setup
+**3.	Setup**
 Download the latest version of Nginx from http://nginx.org/download/nginx-1.15.5.tar.gz
 Compilation requires zlib-1.2.11 + pcre-8.42 ( jemalloc-5.1.0 )
 
-4.	Environment Check
+**4.	Environment Check**
 NIC bandwidth: 
 [root@dr1 ~]# iperf3 -c www.example.com &
 [ ID] Interval           Transfer     Bandwidth       Retr  Cwnd
@@ -54,11 +54,11 @@ systemctl stop ***, after doing this step, we can check system remaining service
   dbus.socket                               loaded    active   running   D-Bus System Message Bus Socket
 Enable Client irqbalance service:
 [root@dr1 www]# systemctl start irqbalance
-5.	Compile Nginx
+**5.	Compile Nginx**
 [root@st50 nginx-1.15.5]# ./configure  --prefix=/home/www/nginx0 --with-pcre=/home/www/pcre-8.42 --with-zlib=/home/www/zlib-1.2.11 --with-debug
 
 
-6.	Tuning system
+**6.	Tuning system**
 check irq #
 [root@st50 www]# cat /proc/interrupts |grep eno1
  123:      27700          1          0          2          0          0          0          0          0          6          0          0  IR-PCI-MSI-edge      eno1
@@ -168,7 +168,7 @@ http {
             root   html;
         }
     }
-7.	Run test
+**7.	Run test**
 start nginx on the core #2:
 numactl -C 2 --localalloc nginx/sbin/nginx
 Validate logo.svg
@@ -228,7 +228,7 @@ Percentage of the requests served within a certain time (ms)
   98%      5
   99%      5
  100%     25 (longest request)
-8.	Monitor
+**8.	Monitor**
 Network:   sar -n DEV 2 4
 CPU:       mpstat -P ALL 2 4
 Memory:    numactl -H
@@ -241,7 +241,7 @@ perf record -e probe:tcp_recvmsg -e probe_libc:malloc -a
 Hotspot capture: perf record ; perf top ; perf stat
 Memory access utility: perf mem -D record
 
-9.	Analyze
+**9.	Analyze**
 CPU usage: (from mpstat)
 Average:     CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle
 Average:       2   24.28    0.00   45.06    0.00    0.00   30.66    0.00    0.00    0.00    0.00
@@ -287,7 +287,7 @@ mpstat 62
 sar 50
 perf 2
 
-10.	Introduce jemalloc
+**10.	Introduce jemalloc**
 Compile jemalloc:
 [root@www jemalloc-5.1.0]# ./autogen.sh
 [root@www jemalloc-5.1.0]# make & make install
@@ -298,7 +298,7 @@ Restart Nginx:
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 numactl -C 2 --localalloc nginx/sbin/nginx
 #keep all other settings same
-11.	Redo ab test
+**11.	Redo ab test**
 [root@dr1 www]# ab -n 800000 -c 300 http://www.example.com/logo.svg
 This is ApacheBench, Version 2.3 <$Revision: 1430300 $>
 Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
@@ -354,7 +354,7 @@ Percentage of the requests served within a certain time (ms)
   99%     12
  100%   1015 (longest request)
 
-12.	Analyze for jemalloc
+**12.	Analyze for jemalloc**
 CPU usage: (from mpstat)
 Average:     CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle
 Average:       2   19.54    0.00   35.12    0.00    0.00   32.18    0.00    0.00    0.00   13.15
@@ -397,7 +397,7 @@ perf top shows NO memory allocator any more ~~ (actually CPU is not bottleneck)
    1.02%  nginx        [e1000e]            [k] e1000_xmit_frame
    0.97%  nginx        libc-2.17.so        [.] __memcpy_ssse3_back
 
-13.	Conclusion
+**13.	Conclusion**
 Memory allocation latency is critical to nginx, glibc malloc is blamed for years, and TCmalloc and jemalloc is developed to resolve this performance issue.
 
 As a simple comparison before and after introducing jemalloc, 
@@ -411,7 +411,7 @@ Syscall probe_libc:malloc is reduced from 926,719 to 840 (99%?) …… Deviation
 Syscall tcp_recvmsg increased from 231K to 289K, (+25%), why >8%? Deviation ?
 99% latency has been reduced from 12ms to 12ms (0%) while workload is +8% heavier
 
-14.	Future works
+**14.	Future works**
 This is a very simple test to resolve malloc performance bottleneck by introducing jemalloc 
 It demonstrates the iteration of simplifying the problem, finding performance bottleneck, fixing problem, and verifying it. And then continue this iteration into a higher performance state.
 
