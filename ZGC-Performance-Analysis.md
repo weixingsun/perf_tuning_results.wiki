@@ -15,6 +15,7 @@ Software: SPECjbb2015 kit (composite mode)
 Notes: the only difference is the GC option:
 
 ZGC: -XX:+UnlockExperimentalVMOptions -XX:+UseZGC
+
 PGC: -XX:+UseParallelOldGC
 
 HeapSize: 300G
