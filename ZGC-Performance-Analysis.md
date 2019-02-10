@@ -37,7 +37,7 @@ which representative as the max transaction response time(latency)
 
 ZGC:
 
-(AVG of 5 dumps) Total 1615 threads: 736 blocked, 678 in_native, 201 runnable
+(AVG of 5 thread dumps) Total 1615 threads: 736 blocked, 678 in_native, 201 runnable
 
 CPU Utilization at first load error: us 84% sy 1% id 15%
 
@@ -75,7 +75,7 @@ GC Concurrent Max Time 	4 sec 458 ms
 
 PGC:
 
-(AVG of 5 dumps) Total 1609 threads: 910 blocked, 678 in_native, 21 runnable
+(AVG of 5 thread dumps) Total 1609 threads: 910 blocked, 678 in_native, 21 runnable
 
 CPU Utilization at first load error: us 64% sy 1% id 35%
 
@@ -189,6 +189,6 @@ which is 1/7 of PGC at the same time of 200ms.
 At the cost of 13.5% overhead of CPU, for its total throughput decrease.
 (this could be meaningful for those company has restrict SLAs)
 
-Limitats: this article may mislead to some of the workload which is not similar to SPECjbb2015.
+Limitations: this article may mislead to some of the workload which is not similar to SPECjbb2015.
 I can NOT guarantee that my knowledge of the old-fashion GC tuning, so it may not suitable for ZGC.
 And I will do more study on the limitations of ZGC and other new stuffs in latest JDK !
