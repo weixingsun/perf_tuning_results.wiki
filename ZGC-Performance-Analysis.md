@@ -116,52 +116,70 @@ Pause avg time std dev	0.0
 Pause min/max time	0 / 280 ms 
 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
 GC log info shows when being at very high load >70% IR, ZGC not very efficiently utilize the heap 88G->70G, 
+
 but pretty good at beginning <50% IR, 280G->20G
 
 A very interesting finding of heap histo of PGC:
+
  num     #instances         #bytes  class name (module)
+
 -------------------------------------------------------
+
    1:       8013854    62737191744  [I (java.base@11.0.2)
+
    2:     112064403    11599118056  [B (java.base@11.0.2)
+
    3:     390372430     9368938320  java.lang.Long (java.base@11.0.2)
+
    4:     159867311     7673630928  java.util.HashMap$Node (java.base@11.0.2)
+
    5:      64405643     6497135224  [Ljava.lang.Object; (java.base@11.0.2)
+
    6:       9899012     5302372112  [Ljava.util.HashMap$Node; (java.base@11.0.2)
+
    7:      89805666     4310671968  java.math.BigDecimal (java.base@11.0.2)
+
    8:      97462467     3118798944  org.spec.jbb.*
+
    9:      12967394     2386000496  java.io.ObjectStreamClass (java.base@11.0.2)
+
   10:      11483321     1529513720  [C (java.base@11.0.2)
-  11:      40543774     1297400768  java.lang.String (java.base@11.0.2)
-  12:      19669606     1101497936  org.spec.jbb.*
-  13:      22465031     1078321488  org.spec.jbb.*
-  14:      43271160     1038507840  java.lang.Integer (java.base@11.0.2)
-  15:      22243211      889728440  java.util.ArrayList (java.base@11.0.2)
+
 Meanwhile, ZGC only has very limited histo info:
+
  num     #instances         #bytes  class name (module)
+
 -------------------------------------------------------
+
    1:       6914261      331884528  java.util.HashMap$Node (java.base@11.0.2)
+
    2:       9020042      216481008  java.lang.Long (java.base@11.0.2)
+
    3:       1083123      174968992  [B (java.base@11.0.2)
+
    4:       3001671      144080208  org.spec.jbb.*
+
    5:        398602      134100128  [Ljava.util.HashMap$Node; (java.base@11.0.2)
+
    6:        736256       99377872  [Ljava.lang.Object; (java.base@11.0.2)
+
    7:       1803593       86572464  java.util.concurrent.ConcurrentHashMap$Node (java.base@11.0.2)
+
    8:       1740799       69631960  org.spec.jbb.*
+
    9:         85209       44530616  [Ljava.util.concurrent.ConcurrentHashMap$Node; (java.base@11.0.2)
+
   10:       1079936       34557952  java.lang.String (java.base@11.0.2)
-  11:        605966       29086368  java.math.BigDecimal (java.base@11.0.2)
-  12:        579686       27824928  java.util.concurrent.locks.ReentrantLock$NonfairSync (java.base@11.0.2)
-  13:        404588       25893632  java.util.HashMap (java.base@11.0.2)
-  14:           319       20913640  [Ljava.util.concurrent.ForkJoinTask; (java.base@11.0.2)
-  15:        189485       19706440  java.util.concurrent.ConcurrentHashMap (java.base@11.0.2)
-  
+
   take HashMap as an example, PGC has 7G but ZGC only has 300M, will take more snapshots and do more research later.
-  
 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
 And the most exciting part of latency chart:
+
 ZGC detailed response time(ns):
-
+![ZGC latency](https://github.com/weixingsun/perf_tuning_results/blob/master/cc-par?raw=true)
 PGC detailed latency data(ns):
-
+![PGC latency](https://github.com/weixingsun/perf_tuning_results/blob/master/cc-zgc?raw=true)
