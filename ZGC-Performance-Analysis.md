@@ -184,4 +184,11 @@ ZGC detailed response time(ns):
 PGC detailed latency data(ns):
 ![PGC latency](https://github.com/weixingsun/perf_tuning_results/blob/master/cc-par.png?raw=true)
 
-Data above shown that the 99% response time at 70% load is 10ms, which is 1/2 of PGC at the same time.
+Data above shown that the max response time at 70% load is 30ms, (max latency meaning the minor GC happens there)
+which is 1/7 of PGC at the same time of 200ms.
+At the cost of 13.5% overhead of CPU, for its total throughput decrease.
+(this could be meaningful for those company has restrict SLAs)
+
+Limitats: this article may mislead to some of the workload which is not similar to SPECjbb2015.
+I can NOT guarantee that my knowledge of the old-fashion GC tuning, so it may not suitable for ZGC.
+And I will do more study on the limitations of ZGC and other new stuffs in latest JDK !
