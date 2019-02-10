@@ -180,6 +180,8 @@ Meanwhile, ZGC only has very limited histo info:
 And the most exciting part of latency chart:
 
 ZGC detailed response time(ns):
-![ZGC latency](https://github.com/weixingsun/perf_tuning_results/blob/master/cc-par?raw=true)
+![ZGC latency](https://github.com/weixingsun/perf_tuning_results/blob/master/cc-par.png?raw=true)
 PGC detailed latency data(ns):
 ![PGC latency](https://github.com/weixingsun/perf_tuning_results/blob/master/cc-zgc?raw=true)
+
+Data above shown that the 99% response time at 70% load is 10ms, which is 1/2 of PGC at the same time.
