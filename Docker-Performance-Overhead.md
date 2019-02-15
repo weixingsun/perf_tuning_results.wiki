@@ -29,4 +29,4 @@ Dockerized socre: 670k
 
 Future works:
 
-Will diagnose the perf/flamegraph of the overall system to identify where(which APIs) the overhead come from
+Will diagnose the bcc/perf/flamegraph of the overall system to identify where is the overhead
