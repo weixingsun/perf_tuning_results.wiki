@@ -23,9 +23,9 @@ use host network to minimize the network impact
 
 Bare metal score: 710k
 
-Dockerized socre: 670k
+Dockerized socre: 678k
 
-**Overhead is 5.63%**
+**Overhead is 4.5%**
 
 Future works:
 
