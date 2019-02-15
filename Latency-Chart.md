@@ -15,6 +15,7 @@
 |1st |	Mutex lock / unlock				|17 ns	|	56 seconds|
 |1st |	Main memory access (DRAM, from CPU)		|120 ns	|	6 minutes|
 |2nd |	Send 1K bytes over 1 Gbps network		|8 us	|	7 hours|
+|2nd | Ping over idle 1/10 Gbps network		|50 us	|	2 days|
 |2nd |	SSD: I/O (flash memory)				|50-150 us|	2-6 days|
 |3rd |	HDD: I/O					|1-10 ms|	1-12 months|
 |3rd |	Internet: SF / NY				|40 ms	|4 years|
