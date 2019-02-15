@@ -1,1 +1,2 @@
-Welcome to the perf_tuning_results wiki!
+Welcome to the performance world!
+[OpenJDK](http://java.net)
