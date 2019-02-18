@@ -193,3 +193,5 @@ At the cost of 13.5% overhead of CPU, for its total throughput decrease.
 Limitations: this article may mislead to some of the workload which is not similar to SPECjbb2015.
 I can NOT guarantee that my knowledge of the old-fashion GC tuning, so it may not suitable for ZGC.
 And I will do more study on the limitations of ZGC and other new stuffs in latest JDK !
+Also, ZGC is causing OOM in the old kernels, such as CentOS7 (without support of memfd_create) 
+Recommanded kernel is Ubuntu-18+ & Suse15+
