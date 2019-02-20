@@ -30,3 +30,7 @@ Dockerized socre: 678k
 Future works:
 
 Will diagnose the bcc/perf/flamegraph of the overall system to identify where is the overhead
+
+Update: 
+stopping Daemon docker & containerd bring the performance back to 710k again.
+Looks like the 2 services have some of the API overhead.
