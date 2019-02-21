@@ -25,7 +25,7 @@
      intx hashCode                                 = 5                0
 
 ----------------------------------------------------------------------------------------------------------------
-
+Log options not included
                                                    JDK9               JDK8
      intx CompilerThreadStackSize                  = 1024             0
      uint ConcGCThreads                            = 1                0
