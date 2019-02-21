@@ -1,3 +1,4 @@
+New options, Deleted options & Log options are not listed:
 
      JVM Parameters                                JDK8               JDK7
      intx AllocatePrefetchInstr                    = 3                0
@@ -25,7 +26,6 @@
      intx hashCode                                 = 5                0
 
 ----------------------------------------------------------------------------------------------------------------
-Log options not included
                                                    JDK9               JDK8
      intx CompilerThreadStackSize                  = 1024             0
      uint ConcGCThreads                            = 1                0
