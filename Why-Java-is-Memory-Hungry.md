@@ -126,26 +126,37 @@ Detaching...
 bcc on jbb2015:
 ---------------------------------------------------------------------------------------
 st250:/home/sun/jbb/18-11-12_184210 # cat func_arg_kmalloc.log
-[20:28:48]
+
      size                : count     distribution
+
          0 -> 1          : 0        |                                        |
          2 -> 3          : 0        |                                        |
          4 -> 7          : 36       |****************************************|
          8 -> 15         : 15       |****************                        |
         16 -> 31         : 12       |*************                           |
+
 st250:/home/sun/jbb/18-11-12_184210 # cat  funccount_kmalloc.log
+
 Tracing 1 functions for "__kmalloc"... Hit Ctrl-C to end.
 
 FUNC                                    COUNT
+
 __kmalloc                                 796
+
 Detaching...
+
 st250:/home/sun/jbb/18-11-12_184210 # cat funccount_kmalloc_slab.log
+
 Tracing 1 functions for "kmalloc_slab"... Hit Ctrl-C to end.
 
 FUNC                                    COUNT
+
 kmalloc_slab                            56951
+
 Detaching...
+
 st250:/home/sun/jbb/18-11-12_184210 # cat funclatency_kmalloc.log
+
 Tracing 1 functions for "__kmalloc"... Hit Ctrl-C to end.
 
      nsecs               : count     distribution
@@ -164,7 +175,9 @@ Tracing 1 functions for "__kmalloc"... Hit Ctrl-C to end.
       4096 -> 8191       : 32       |****                                    |
       8192 -> 16383      : 4        |                                        |
 Detaching...
+
 st250:/home/sun/jbb/18-11-12_184210 # cat funclatency_kmalloc_slab.log
+
 Tracing 1 functions for "kmalloc_slab"... Hit Ctrl-C to end.
 
      nsecs               : count     distribution
@@ -183,8 +196,11 @@ Tracing 1 functions for "kmalloc_slab"... Hit Ctrl-C to end.
       4096 -> 8191       : 280      |                                        |
       8192 -> 16383      : 25       |                                        |
      16384 -> 32767      : 9        |                                        |
+
 Detaching...
+
 ----------------------------------------------------------------------------------
+
 6. Conclusion
 
 We can see that memory bandwidth is fairly equal in above 2 tests, which means JVM is very memory hungry.
