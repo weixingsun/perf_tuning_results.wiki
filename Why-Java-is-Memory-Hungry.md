@@ -66,14 +66,21 @@ st250:/home/sun/jbb/stream/archive # cat funccount_kmalloc.log
 Tracing 1 functions for "__kmalloc"... Hit Ctrl-C to end.
 
 FUNC                                    COUNT
+
 __kmalloc                                 728
+
 Detaching...
+
 st250:/home/sun/jbb/stream/archive # cat funccount_kmalloc_slab.log
+
 Tracing 1 functions for "kmalloc_slab"... Hit Ctrl-C to end.
 
 FUNC                                    COUNT
+
 kmalloc_slab                              919
+
 Detaching...
+
 st250:/home/sun/jbb/stream/archive # cat funclatency_kmalloc.log
 Tracing 1 functions for "__kmalloc"... Hit Ctrl-C to end.
 
