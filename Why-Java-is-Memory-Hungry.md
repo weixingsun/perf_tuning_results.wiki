@@ -60,6 +60,7 @@ st250:/home/sun/jbb/stream/archive # cat func_arg_kmalloc.log
          4 -> 7          : 36       |****************************************|
          8 -> 15         : 15       |****************                        |
         16 -> 31         : 12       |*************                           |
+
 st250:/home/sun/jbb/stream/archive # cat funccount_kmalloc.log
 
 Tracing 1 functions for "__kmalloc"... Hit Ctrl-C to end.
