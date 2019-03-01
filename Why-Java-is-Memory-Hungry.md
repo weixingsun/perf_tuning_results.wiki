@@ -54,7 +54,9 @@ bcc on stream:
 st250:/home/sun/jbb/stream/archive # cat func_arg_kmalloc.log
 
 [18:25:31]
+
      size                : count     distribution
+
          0 -> 1          : 0        |                                        |
          2 -> 3          : 0        |                                        |
          4 -> 7          : 36       |****************************************|
