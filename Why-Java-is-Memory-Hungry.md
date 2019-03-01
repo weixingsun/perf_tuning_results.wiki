@@ -52,14 +52,23 @@ Tools: BCC, Stream
 bcc on stream:
 -------------------------------------------------------------------------------------
 st250:/home/sun/jbb/stream/archive # cat func_arg_kmalloc.log
+
 [18:25:31]
+
      size                : count     distribution
+
          0 -> 1          : 0        |                                        |
+
          2 -> 3          : 0        |                                        |
+
          4 -> 7          : 36       |****************************************|
+
          8 -> 15         : 15       |****************                        |
+
         16 -> 31         : 12       |*************                           |
+
 st250:/home/sun/jbb/stream/archive # cat funccount_kmalloc.log
+
 Tracing 1 functions for "__kmalloc"... Hit Ctrl-C to end.
 
 FUNC                                    COUNT
