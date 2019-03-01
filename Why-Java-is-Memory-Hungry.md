@@ -175,9 +175,11 @@ Detaching...
 ----------------------------------------------------------------------------------
 6. Conclusion
 
-We can see that memory bandwidth is fairely equal in above 2 tests, which means jvm is very memory hungry.
+We can see that memory bandwidth is fairly equal in above 2 tests, which means JVM is very memory hungry.
 
 If your customer needs performance in JVM, ask for more memory throughput. or reduce memory allocation rate.
+
+In fact, the bytecode in JVM is heavily rely on memory , because almost every instruction is stack based, this gives JVM capability to run programs across CPU architectures, because it just skipped various registers.
 
 7. Future works
 
