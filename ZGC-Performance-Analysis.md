@@ -182,7 +182,7 @@ And the most exciting part of latency chart:
 
 ZGC detailed response time(ns):
 ![ZGC latency](https://github.com/weixingsun/perf_tuning_results/blob/master/cc-zgc.png?raw=true)
-PGC detailed latency data(ns):
+PGC detailed response time(ns):
 ![PGC latency](https://github.com/weixingsun/perf_tuning_results/blob/master/cc-par.png?raw=true)
 
 Data above shown that the max response time at 70% load is 30ms, (max latency meaning the minor GC happens there)
