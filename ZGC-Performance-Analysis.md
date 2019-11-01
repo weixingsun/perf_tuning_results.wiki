@@ -22,7 +22,7 @@ HeapSize: 300G
 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Results:
+Transaction results:
           Throughput           Latency*
 
 ZGC       141087(86.5%)        132972(81.5%)
@@ -32,7 +32,7 @@ PGC       163133(100%)         137533(84.3%)
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Notes: jbb workload calculate geometric mean of 5 SLAs (10ms, 25ms, 50ms, 75ms, 100ms)
-which representative as the max transaction response time(latency)
+which representative as the max transaction response time(named latency here)
 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
