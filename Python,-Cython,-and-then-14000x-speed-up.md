@@ -29,8 +29,6 @@ Python: 8.02360 seconds 1.000x
 
 Cython: 7.90431 seconds 1.015x
 
-# Wait a minute, No difference, what is on my CPU?
-
 # Profile:
 
 root@dr1:/perf_tuning_results/test/python# perf stat -e $PERF_OPTS numactl --physcpubind=2 --localalloc python main.py cython
@@ -55,13 +53,14 @@ Python: 2.54462
 
        2.569538297 seconds time elapsed
 
+# Wait a minute, Why so many instructions, what is on my CPU?
 
 ![perf malloc](https://github.com/weixingsun/perf_tuning_results/blob/master/test/python/python_fibo.PNG)
 ![perf eval](https://github.com/weixingsun/perf_tuning_results/blob/master/test/python/python_fibo2.PNG)
 
 x_add function takes all cpu cycles, but the root cause is creating objects PyObject_Malloc, and eval objects _PyEval_EvalFrameDefault
 
-# Ah, replace python object by c variable, 
+# Let's try, replace python object by c variable
 
 `def fibonacci_cy_styping(int n):
 
