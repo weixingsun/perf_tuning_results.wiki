@@ -60,6 +60,20 @@ Python: 2.54462
 
 x_add function takes all cpu cycles, but the root cause is creating objects PyObject_Malloc, and eval objects _PyEval_EvalFrameDefault
 
+# See what's in heap
+
+`root@dr1:/perf_tuning_results/test/python# python main_trace.py python
+Top 10 differences:
+main_trace.py:17: size=181 KiB (+181 KiB), count=2 (+2), average=90.4 KiB
+/opt/anaconda3/lib/python3.7/tracemalloc.py:397: size=528 B (+528 B), count=3 (+3), average=176 B
+/opt/anaconda3/lib/python3.7/tracemalloc.py:534: size=56 B (+56 B), count=1 (+1), average=56 B
+/opt/anaconda3/lib/python3.7/tracemalloc.py:291: size=40 B (+40 B), count=1 (+1), average=40 B
+main_trace.py:16: size=28 B (+28 B), count=1 (+1), average=28 B
+length= 208988
+root@dr1:/perf_tuning_results/test/python# grep -nr "a+b" main_trace.py
+17:        a,b = b,a+b
+root@dr1:/perf_tuning_results/test/python#`
+
 # Let's try, replace python object by c variable
 
 `def fibonacci_cy_styping(int n):
